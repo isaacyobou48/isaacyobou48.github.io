@@ -205,10 +205,11 @@ const PRODUITS = [
     points: ["4 séances d'une heure", "Suivi WhatsApp", "Fiches de travail"],
     prix: "Prix à définir", lien: "" },
 
-  { categorie: "Sons", titre: "Pack de sons & presets Highlife", icone: "🎛️", style: "c3",
-    texte: "Des sons de claviers prêts à l'emploi pour tes productions et tes concerts.",
-    points: ["Pianos, Rhodes, orgues", "Formats pour ton logiciel", "Téléchargement immédiat"],
-    prix: "Prix à définir", lien: "" },
+  { categorie: "Sons", titre: "Yobou Highlife Keys — l'instrument virtuel", icone: "🎛️", style: "c3",
+    image: "img/yobou-highlife-keys.jpg",
+    texte: "Mon instrument virtuel pour Mac et Windows (AU, VST3 et application) : les sons de claviers du Highlife prêts à jouer dans ton logiciel de musique.",
+    points: ["Pianos Yamaha & Steinway enregistrés", "Cordes, pizzicato & cuivres", "Balafon, kalimba, mbira, marimba", "Rhodes, orgue, synthés & nappes", "Plus de 700 presets", "Réverbération de salle intégrée"],
+    prix: "Sur demande", lien: "" },
 
   { categorie: "Prestations", titre: "Concert, culte ou événement", icone: "🎤", style: "c4",
     texte: "Clavier pour mariages, cultes, concerts et événements.",
@@ -385,7 +386,7 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
 
   function renderGrid() {
     $("#grid").innerHTML = PRODUITS.map((p, i) => ({ p, i })).filter(({ p }) => current === "Tout" || p.categorie === current).map(({ p, i }) => {
-      const devis = !p.lien && /devis|définir/i.test(p.prix);
+      const devis = !p.lien && /devis|définir|demande|bientôt/i.test(p.prix);
       return `
       <article class="card">
         <div class="cover ${esc(p.style || "c1")} ${p.image ? "has-img" : ""}">
@@ -402,7 +403,9 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
           <div class="price"><b>${esc(p.prix)}</b>${p.ancienPrix ? `<s>${esc(p.ancienPrix)}</s><span class="promo">Promo</span>` : ""}</div>
           <div class="actions">
             ${devis
-              ? `<a class="btn btn-gold" href="${wa("Bonjour Isaac, je voudrais un devis pour : " + p.titre)}">Demander un devis</a>`
+              ? (/devis/i.test(p.prix)
+                  ? `<a class="btn btn-gold" href="${wa("Bonjour Isaac, je voudrais un devis pour : " + p.titre)}">Demander un devis</a>`
+                  : `<a class="btn btn-gold" href="${wa("Bonjour Isaac, je suis intéressé(e) par : " + p.titre)}">Commander sur WhatsApp</a>`)
               : `<button class="btn btn-gold" data-buy="${i}">Payer par Mobile Money</button>`}
           </div>
         </div>
