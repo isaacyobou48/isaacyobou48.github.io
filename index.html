@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Yobou · Pianiste Highlife</title>
+<meta name="description" content="Isaac Yobou, pianiste. Méthode « Le Piano Highlife », cours de piano, sons et prestations. Paiement par Mobile Money.">
+<meta property="og:title" content="Isaac Yobou · Pianiste Highlife">
+<meta property="og:description" content="Ebook Le Piano Highlife, cours de piano, sons et prestations. Paiement Wave, Orange Money, MTN, Moov.">
+<meta property="og:image" content="img/isaac.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0907; --panel: #14120e; --panel2: #1b1813;
+    --gold: #c9a24b; --gold-l: #f0d48a; --gold-d: #6e5522;
+    --text: #ece4d0; --dim: #9c927d;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { overflow-x: hidden; }
+  .about > *, .hero .wrap > * { min-width: 0; }
+  body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+  .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+  .gold { color: var(--gold); }
+
+  /* bande kente */
+  .kente { height: 10px; background:
+      repeating-linear-gradient(90deg, #c9a24b 0 18px, #1e6b2e 18px 24px, #c9a24b 24px 30px, #6b1d10 30px 44px, #111 44px 48px, #d9a32c 48px 62px, #163f73 62px 68px); }
+
+  /* en-tête */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(10,9,7,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #2a241a; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .mono { width: 38px; height: 38px; border: 1.5px solid var(--gold); border-radius: 50%; display: grid; place-items: center; font-family: "Cormorant Garamond", serif; color: var(--gold); font-weight: 700; }
+  .logo b { font-family: "Cormorant Garamond", serif; font-size: 24px; color: var(--gold); letter-spacing: 1px; }
+  nav { display: flex; gap: 22px; font-size: 14px; color: var(--dim); }
+  nav a:hover { color: var(--gold-l); }
+  @media (max-width: 760px) { nav { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--gold); transition: transform .15s, background .15s; }
+  .btn:active { transform: scale(.98); }
+  .btn-gold { background: linear-gradient(180deg, var(--gold-l), var(--gold)); color: #1a1408; border-color: var(--gold-l); }
+  .btn-gold:hover { background: linear-gradient(180deg, #f6e0a5, #d4ad55); }
+  .btn-ghost { color: var(--gold-l); background: transparent; }
+  .btn-wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+
+  /* héros */
+  .hero { position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 70px 0 60px; }
+  .eyebrow { letter-spacing: 4px; font-size: 12px; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+  .hero h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(44px, 7vw, 76px); line-height: 1.02; color: var(--gold-l); margin: 14px 0 18px; }
+  .hero p.lead { color: var(--dim); font-size: 17px; max-width: 520px; }
+  .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .photo { position: relative; border-radius: 22px; overflow: hidden; border: 2px solid var(--gold-d); box-shadow: 0 30px 80px rgba(0,0,0,.6); aspect-ratio: 4/5; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(10,9,7,.55)); }
+  .badge { position: absolute; left: 16px; bottom: 16px; z-index: 2; background: rgba(10,9,7,.8); border: 1px solid var(--gold-d); padding: 8px 14px; border-radius: 999px; font-size: 13px; color: var(--gold-l); }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; padding: 36px 0 40px; } .photo { max-width: min(420px, 100%); } }
+
+  .paylogos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pay { font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px; letter-spacing: .3px; }
+  .pay.wave { background: #1dc8ff; color: #002033; }
+  .pay.om { background: #ff7900; color: #fff; }
+  .pay.mtn { background: #ffcb05; color: #222; }
+  .pay.moov { background: #0a5ab4; color: #fff; }
+  .pay.card { background: #2a241a; color: var(--gold-l); border: 1px solid var(--gold-d); }
+
+  section { padding: 70px 0; }
+  .sec-title { text-align: center; margin-bottom: 40px; }
+  .sec-title h2 { font-family: "Cormorant Garamond", serif; font-size: clamp(34px, 5vw, 48px); color: var(--gold-l); }
+  .sec-title p { color: var(--dim); max-width: 620px; margin: 8px auto 0; }
+
+  /* filtres */
+  .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .chip { padding: 8px 16px; border-radius: 999px; border: 1px solid #3a3122; color: var(--dim); font-size: 14px; cursor: pointer; background: transparent; }
+  .chip.on { background: var(--gold); color: #1a1408; border-color: var(--gold); font-weight: 600; }
+
+  /* produits */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+  .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid #2a241a; border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-3px); border-color: var(--gold-d); }
+  .cover { aspect-ratio: 16/10; position: relative; display: grid; place-items: center; overflow: hidden; }
+  .cover .t { font-family: "Cormorant Garamond", serif; font-size: 30px; color: var(--gold-l); text-align: center; line-height: 1.05; padding: 0 20px; position: relative; z-index: 1; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+  .cover .ic { font-size: 44px; position: relative; z-index: 1; margin-bottom: 6px; }
+  .cover.c1 { background: radial-gradient(circle at 30% 20%, #3a2a0e, #0d0b08 70%); }
+  .cover.c2 { background: radial-gradient(circle at 70% 30%, #12304f, #0b0b10 70%); }
+  .cover.c3 { background: radial-gradient(circle at 30% 70%, #1d4a26, #0a0c09 70%); }
+  .cover.c4 { background: radial-gradient(circle at 60% 40%, #4a1414, #0d0909 70%); }
+  .cover .k { position: absolute; left: 0; right: 0; bottom: 0; }
+  .card .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .card h3 { font-size: 19px; line-height: 1.25; }
+  .card p { color: var(--dim); font-size: 14px; }
+  .card ul { list-style: none; color: var(--dim); font-size: 14px; display: grid; gap: 4px; }
+  .card li::before { content: "✓ "; color: var(--gold); }
+  .price { display: flex; align-items: baseline; gap: 10px; margin-top: auto; padding-top: 6px; }
+  .price b { font-size: 24px; color: var(--gold-l); }
+  .price s { color: #6c6352; }
+  .promo { font-size: 12px; background: #6b1d10; color: #ffd9c9; padding: 3px 8px; border-radius: 6px; }
+  .card .actions { display: grid; gap: 8px; }
+  .card .actions .btn { width: 100%; }
+  .note { font-size: 12px; color: #776e5d; text-align: center; }
+
+  /* comment payer */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .step { background: var(--panel); border: 1px solid #2a241a; border-radius: var(--r); padding: 22px; }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #1a1408; display: grid; place-items: center; font-weight: 700; margin-bottom: 12px; }
+  .step h4 { font-size: 17px; margin-bottom: 6px; }
+  .step p { color: var(--dim); font-size: 14px; }
+
+  /* à propos */
+  .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center; }
+  .about img { border-radius: 18px; border: 2px solid var(--gold-d); }
+  .about h2 { font-family: "Cormorant Garamond", serif; font-size: 44px; color: var(--gold-l); margin-bottom: 12px; }
+  .about p { color: var(--dim); margin-bottom: 12px; }
+  .facts { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 18px; }
+  .facts div b { display: block; font-family: "Cormorant Garamond", serif; font-size: 34px; color: var(--gold); line-height: 1; }
+  .facts div span { font-size: 13px; color: var(--dim); }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about img { max-width: min(380px, 100%); } }
+
+  /* contact */
+  .contact { text-align: center; background: linear-gradient(180deg, var(--panel2), var(--bg)); border: 1px solid #2a241a; border-radius: 22px; padding: 46px 24px; }
+  .contact h2 { font-family: "Cormorant Garamond", serif; font-size: 42px; color: var(--gold-l); }
+  .contact p { color: var(--dim); margin: 8px auto 24px; max-width: 520px; }
+  .socials { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+  footer { border-top: 1px solid #2a241a; padding: 26px 0 90px; color: #6f6654; font-size: 13px; text-align: center; }
+
+  /* bouton WhatsApp flottant */
+  .wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: 58px; height: 58px; border-radius: 50%; background: #1fa855; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+  /* fenêtre de paiement */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; place-items: center; z-index: 50; padding: 16px; }
+  .modal.on { display: grid; }
+  .sheet { background: var(--panel2); border: 1px solid var(--gold-d); border-radius: 18px; max-width: 440px; width: 100%; padding: 24px; }
+  .sheet h3 { font-family: "Cormorant Garamond", serif; font-size: 28px; color: var(--gold-l); }
+  .sheet p { color: var(--dim); font-size: 14px; margin: 8px 0 16px; }
+  .sheet .actions { display: grid; gap: 10px; }
+</style>
+</head>
+<body>
+
+<script>
+/* =====================================================================
+   ✏️  TES INFORMATIONS : modifie seulement cette partie
+   ---------------------------------------------------------------------
+   whatsapp : ton numéro avec l'indicatif, sans + ni espaces (ex. 2250700000000)
+   lien     : le lien de paiement Chariow du produit (Mobile Money + livraison
+              automatique). Tant qu'il est vide, le bouton propose de commander
+              par WhatsApp.
+   ===================================================================== */
+const CONFIG = {
+  whatsapp: "2250757423644",
+  boutique: "",          // lien de ta boutique Chariow complète (facultatif)
+  instagram: "", facebook: "", tiktok: "", youtube: ""
+};
+
+const PRODUITS = [
+  { categorie: "Ebooks", titre: "Le Piano Highlife — la méthode complète", icone: "📘", style: "c1",
+    texte: "Du débutant au professionnel : jouer le Highlife au piano avec des accords, des progressions et des exercices concrets.",
+    points: ["20 fiches d'accords", "7 progressions Highlife", "5 niveaux + plan de 8 semaines", "PDF téléchargeable immédiatement"],
+    prix: "10 000 FCFA", ancienPrix: "25 000 FCFA", lien: "" },
+
+  { categorie: "Cours", titre: "Cours de piano en ligne — séance individuelle", icone: "🎹", style: "c2",
+    texte: "Un cours d'une heure en visio, adapté à ton niveau : accords, Highlife, gospel, accompagnement.",
+    points: ["1 heure en direct", "Exercices personnalisés", "Tous niveaux"],
+    prix: "Prix à définir", lien: "" },
+
+  { categorie: "Cours", titre: "Pack 4 cours de piano", icone: "🎼", style: "c2",
+    texte: "Un mois d'accompagnement pour progresser vite, avec suivi entre les séances.",
+    points: ["4 séances d'une heure", "Suivi WhatsApp", "Fiches de travail"],
+    prix: "Prix à définir", lien: "" },
+
+  { categorie: "Sons", titre: "Pack de sons & presets Highlife", icone: "🎛️", style: "c3",
+    texte: "Des sons de claviers prêts à l'emploi pour tes productions et tes concerts.",
+    points: ["Pianos, Rhodes, orgues", "Formats pour ton logiciel", "Téléchargement immédiat"],
+    prix: "Prix à définir", lien: "" },
+
+  { categorie: "Prestations", titre: "Concert, culte ou événement", icone: "🎤", style: "c4",
+    texte: "Clavier pour mariages, cultes, concerts et événements.",
+    points: ["Animation en direct", "Répertoire Highlife & gospel", "Devis selon l'événement"],
+    prix: "Sur devis", lien: "" },
+
+  { categorie: "Prestations", titre: "Enregistrement & arrangement", icone: "🎧", style: "c4",
+    texte: "Parties de piano et claviers pour tes chansons, enregistrées en studio.",
+    points: ["Claviers pour ton morceau", "Arrangements", "Fichiers prêts à mixer"],
+    prix: "Sur devis", lien: "" },
+];
+</script>
+
+<div class="kente"></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="mono">IY</span><b>ISAAC YOBOU</b></a>
+    <nav>
+      <a href="#boutique">Boutique</a>
+      <a href="#paiement">Paiement</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-gold" href="#boutique" style="padding:9px 16px;font-size:14px">Acheter</a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Pianiste · Highlife · Gospel</div>
+      <h1>Joue le Highlife<br>comme un pro.</h1>
+      <p class="lead">Je suis Isaac Yobou, pianiste diplômé de l'INSAAC. Retrouve ici ma méthode « Le Piano Highlife », mes cours, mes sons et mes prestations.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#boutique">Voir la boutique</a>
+        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+      </div>
+      <div class="paylogos" aria-label="Moyens de paiement acceptés">
+        <span class="pay wave">Wave</span><span class="pay om">Orange Money</span><span class="pay mtn">MTN MoMo</span><span class="pay moov">Moov Money</span><span class="pay card">Carte bancaire</span>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="img/isaac-portrait.jpg" alt="Isaac Yobou au clavier">
+      <span class="badge">🎹 Isaac Yobou</span>
+    </div>
+  </div>
+</section>
+<div class="kente"></div>
+
+<section id="boutique">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>La boutique</h2>
+      <p>Paiement sécurisé par Mobile Money. Les ebooks et les sons sont envoyés automatiquement après le paiement.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="paiement" style="background:#0d0b08">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Comment payer ?</h2>
+      <p>Simple et rapide, depuis ton téléphone.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Choisis ton article</h4><p>Clique sur « Payer par Mobile Money » sous l'article qui t'intéresse.</p></div>
+      <div class="step"><div class="n">2</div><h4>Paie comme tu veux</h4><p>Wave, Orange Money, MTN MoMo, Moov Money ou carte bancaire, sur une page de paiement sécurisée.</p></div>
+      <div class="step"><div class="n">3</div><h4>Reçois ton achat</h4><p>Ton ebook ou tes sons arrivent tout de suite par e-mail. Pour les cours et prestations, je te contacte.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="wrap about">
+    <img src="img/isaac-portrait.jpg" alt="Portrait d'Isaac Yobou">
+    <div>
+      <div class="eyebrow">À propos</div>
+      <h2>Isaac Yobou</h2>
+      <p>Pianiste diplômé de l'INSAAC (Institut National Supérieur des Arts et de l'Action Culturelle), École de Musique et de Danse, je partage ma passion du Highlife et du gospel au clavier.</p>
+      <p>Ma méthode « Le Piano Highlife » rassemble ce que j'enseigne : les accords, les progressions et les réflexes qui font sonner le Highlife, du premier accord jusqu'au niveau professionnel.</p>
+      <div class="facts">
+        <div><b>20</b><span>fiches d'accords</span></div>
+        <div><b>7</b><span>progressions Highlife</span></div>
+        <div><b>5</b><span>niveaux</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Une question ? Un projet ?</h2>
+      <p>Cours, concerts, studio ou commande : écris-moi directement sur WhatsApp.</p>
+      <a class="btn btn-wa" id="waMain" href="#">Écrire sur WhatsApp</a>
+      <div class="socials" id="socials"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="kente" style="margin-bottom:18px;opacity:.7"></div>
+  © <span id="year"></span> Isaac Yobou · Pianiste · Côte d'Ivoire
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.9 2 6.9L3 29l6.7-2.2c1.9 1.1 4.1 1.6 6.3 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-3.9-.5-5.6-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.2-1.7-1.8-3.7-1.8-5.7C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S22 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <div class="actions" id="mActions"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const wa = (msg) => CONFIG.whatsapp
+    ? "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg)
+    : "#contact";
+  const hello = "Bonjour Isaac, je viens de ton site.";
+  $("#waMain").href = wa(hello);
+  $("#waFloat").href = wa(hello);
+  if (!CONFIG.whatsapp) $("#waFloat").style.display = "none";
+
+  const soc = [["instagram", "Instagram"], ["facebook", "Facebook"], ["tiktok", "TikTok"], ["youtube", "YouTube"]];
+  $("#socials").innerHTML = soc.filter(([k]) => CONFIG[k])
+    .map(([k, n]) => `<a class="btn btn-ghost" style="padding:8px 16px;font-size:13px" href="${CONFIG[k]}" target="_blank" rel="noopener">${n}</a>`).join("");
+
+  const cats = ["Tout", ...new Set(PRODUITS.map(p => p.categorie))];
+  let current = "Tout";
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function renderFilters() {
+    $("#filters").innerHTML = cats.map(c => `<button class="chip ${c === current ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+    document.querySelectorAll(".chip").forEach(b => b.onclick = () => { current = b.dataset.c; renderFilters(); renderGrid(); });
+  }
+
+  function renderGrid() {
+    $("#grid").innerHTML = PRODUITS.map((p, i) => ({ p, i })).filter(({ p }) => current === "Tout" || p.categorie === current).map(({ p, i }) => {
+      const devis = !p.lien && /devis|définir/i.test(p.prix);
+      return `
+      <article class="card">
+        <div class="cover ${esc(p.style || "c1")}">
+          <div style="text-align:center"><div class="ic">${p.icone || "🎹"}</div><div class="t">${esc(p.titre.split(" — ")[0])}</div></div>
+          <div class="kente k"></div>
+        </div>
+        <div class="body">
+          <span class="tag">${esc(p.categorie)}</span>
+          <h3>${esc(p.titre)}</h3>
+          <p>${esc(p.texte)}</p>
+          ${p.points ? `<ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          <div class="price"><b>${esc(p.prix)}</b>${p.ancienPrix ? `<s>${esc(p.ancienPrix)}</s><span class="promo">Promo</span>` : ""}</div>
+          <div class="actions">
+            ${devis
+              ? `<a class="btn btn-gold" href="${wa("Bonjour Isaac, je voudrais un devis pour : " + p.titre)}">Demander un devis</a>`
+              : `<button class="btn btn-gold" data-buy="${i}">Payer par Mobile Money</button>`}
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+    document.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => buy(PRODUITS[+b.dataset.buy]));
+  }
+
+  function buy(p) {
+    if (p.lien) { window.location.href = p.lien; return; }
+    // Pas encore de lien de paiement : commande par WhatsApp
+    $("#mTitle").textContent = p.titre;
+    $("#mText").textContent = "Le paiement en ligne de cet article arrive bientôt. En attendant, commande-le sur WhatsApp : je t'indique comment payer par Mobile Money (" + p.prix + ").";
+    $("#mActions").innerHTML = `<a class="btn btn-wa" href="${wa("Bonjour Isaac, je veux acheter : " + p.titre + " (" + p.prix + ")")}">Commander sur WhatsApp</a>
+      <button class="btn btn-ghost" id="mClose">Fermer</button>`;
+    $("#modal").classList.add("on");
+    $("#mClose").onclick = () => $("#modal").classList.remove("on");
+  }
+  $("#modal").onclick = (e) => { if (e.target.id === "modal") $("#modal").classList.remove("on"); };
+
+  renderFilters();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
