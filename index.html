@@ -129,6 +129,20 @@
   .contact p { color: var(--dim); margin: 8px auto 24px; max-width: 520px; }
   .socials { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
 
+  /* bandeau promo */
+  .promo-bar { display: none; background: linear-gradient(90deg, #6b1d10, #8a2a12); color: #ffe7d6; text-align: center; font-size: 14px; font-weight: 600; padding: 9px 14px; }
+  .promo-bar.on { display: block; }
+  .cover img.cimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover.has-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); }
+  /* actualités */
+  .news { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .news-card { background: var(--panel); border: 1px solid #2a241a; border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+  .news-media { aspect-ratio: 16/9; background: #000; position: relative; }
+  .news-media iframe, .news-media img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .news-body { padding: 16px 18px 20px; display: grid; gap: 8px; }
+  .news-body small { color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; font-size: 11px; font-weight: 600; }
+  .news-body h3 { font-size: 18px; }
+  .news-body p { color: var(--dim); font-size: 14px; }
   footer { border-top: 1px solid #2a241a; padding: 26px 0 90px; color: #6f6654; font-size: 13px; text-align: center; }
 
   /* bouton WhatsApp flottant */
@@ -156,6 +170,9 @@
               par WhatsApp.
    ===================================================================== */
 const CONFIG = {
+  // Lien de ton tableau Google Sheets (partagé « Tous les utilisateurs disposant du lien »).
+  // Quand il est rempli, le site lit les articles, les actualités et les réglages dans ce tableau.
+  tableau: "",
   whatsapp: "2250757423644",
   boutique: "",          // lien de ta boutique Chariow complète (facultatif)
   instagram: "", facebook: "", tiktok: "", youtube: ""
@@ -192,14 +209,18 @@ const PRODUITS = [
     points: ["Claviers pour ton morceau", "Arrangements", "Fichiers prêts à mixer"],
     prix: "Sur devis", lien: "" },
 ];
+
+let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
 </script>
 
+<div class="promo-bar" id="promoBar"></div>
 <div class="kente"></div>
 <header>
   <div class="wrap">
     <a class="logo" href="#"><span class="mono">IY</span><b>ISAAC YOBOU</b></a>
     <nav>
       <a href="#boutique">Boutique</a>
+      <a href="#actus" id="navActus" style="display:none">Actualités</a>
       <a href="#paiement">Paiement</a>
       <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
@@ -238,6 +259,16 @@ const PRODUITS = [
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="actus" style="display:none">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Actualités & vidéos</h2>
+      <p>Mes dernières vidéos, nouveautés et dates.</p>
+    </div>
+    <div class="news" id="news"></div>
   </div>
 </section>
 
@@ -305,19 +336,27 @@ const PRODUITS = [
   const $ = (s) => document.querySelector(s);
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  function imageUrl(u) {
+    u = String(u || "").trim();
+    const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
+    return m ? "https://lh3.googleusercontent.com/d/" + m[1] : u;
+  }
+  window.imageUrl = imageUrl;
   const wa = (msg) => CONFIG.whatsapp
     ? "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg)
     : "#contact";
   const hello = "Bonjour Isaac, je viens de ton site.";
-  $("#waMain").href = wa(hello);
-  $("#waFloat").href = wa(hello);
-  if (!CONFIG.whatsapp) $("#waFloat").style.display = "none";
+  function renderContact() {
+    $("#waMain").href = wa(hello);
+    $("#waFloat").href = wa(hello);
+    $("#waFloat").style.display = CONFIG.whatsapp ? "grid" : "none";
+    const soc = [["instagram", "Instagram"], ["facebook", "Facebook"], ["tiktok", "TikTok"], ["youtube", "YouTube"]];
+    $("#socials").innerHTML = soc.filter(([k]) => CONFIG[k])
+      .map(([k, n]) => `<a class="btn btn-ghost" style="padding:8px 16px;font-size:13px" href="${esc(CONFIG[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
+    if (CONFIG.bandeau) { $("#promoBar").textContent = CONFIG.bandeau; $("#promoBar").classList.add("on"); }
+  }
 
-  const soc = [["instagram", "Instagram"], ["facebook", "Facebook"], ["tiktok", "TikTok"], ["youtube", "YouTube"]];
-  $("#socials").innerHTML = soc.filter(([k]) => CONFIG[k])
-    .map(([k, n]) => `<a class="btn btn-ghost" style="padding:8px 16px;font-size:13px" href="${CONFIG[k]}" target="_blank" rel="noopener">${n}</a>`).join("");
-
-  const cats = ["Tout", ...new Set(PRODUITS.map(p => p.categorie))];
+  let cats = ["Tout", ...new Set(PRODUITS.map(p => p.categorie))];
   let current = "Tout";
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -331,8 +370,10 @@ const PRODUITS = [
       const devis = !p.lien && /devis|définir/i.test(p.prix);
       return `
       <article class="card">
-        <div class="cover ${esc(p.style || "c1")}">
-          <div style="text-align:center"><div class="ic">${p.icone || "🎹"}</div><div class="t">${esc(p.titre.split(" — ")[0])}</div></div>
+        <div class="cover ${esc(p.style || "c1")} ${p.image ? "has-img" : ""}">
+          ${p.image
+            ? `<img class="cimg" src="${esc(imageUrl(p.image))}" alt="${esc(p.titre)}" loading="lazy">`
+            : `<div style="text-align:center"><div class="ic">${p.icone || "🎹"}</div><div class="t">${esc(p.titre.split(" — ")[0])}</div></div>`}
           <div class="kente k"></div>
         </div>
         <div class="body">
@@ -364,8 +405,109 @@ const PRODUITS = [
   }
   $("#modal").onclick = (e) => { if (e.target.id === "modal") $("#modal").classList.remove("on"); };
 
+  // ---------- Actualités ----------
+  function videoEmbed(u) {
+    u = String(u || "").trim();
+    let m = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    if (m) return `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy" title="Vidéo"></iframe>`;
+    return "";
+  }
+  function renderNews() {
+    const list = ACTUS.filter(a => a.titre || a.video || a.image);
+    $("#actus").style.display = list.length ? "" : "none";
+    $("#navActus").style.display = list.length ? "" : "none";
+    $("#news").innerHTML = list.map(a => {
+      const emb = videoEmbed(a.video);
+      const media = emb ? emb : a.image ? `<img src="${esc(imageUrl(a.image))}" alt="" loading="lazy">` : "";
+      const link = a.lien || (!emb && a.video ? a.video : "");
+      const linkLabel = /tiktok/i.test(link) ? "Voir sur TikTok" : /instagram/i.test(link) ? "Voir sur Instagram" : /facebook/i.test(link) ? "Voir sur Facebook" : "En savoir plus";
+      return `<article class="news-card">
+        ${media ? `<div class="news-media">${media}</div>` : ""}
+        <div class="news-body">
+          ${a.date ? `<small>${esc(a.date)}</small>` : ""}
+          ${a.titre ? `<h3>${esc(a.titre)}</h3>` : ""}
+          ${a.texte ? `<p>${esc(a.texte)}</p>` : ""}
+          ${link ? `<a class="btn btn-ghost" style="padding:9px 16px;font-size:14px;justify-self:start" href="${esc(link)}" target="_blank" rel="noopener">${linkLabel}</a>` : ""}
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  // ---------- Lecture du tableau Google Sheets ----------
+  function parseCSV(text) {
+    const rows = []; let row = [], f = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (c !== "\r") f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+  function table(rows) {
+    if (!rows.length) return [];
+    const h = rows[0].map(norm);
+    return rows.slice(1).map(r => { const o = {}; h.forEach((k, i) => o[k] = (r[i] || "").trim()); return o; });
+  }
+  const pick = (o, ...keys) => { for (const k of keys) if (o[k]) return o[k]; return ""; };
+  const visible = (o) => !/^(non|no|0|cache|masque)/i.test(pick(o, "afficher", "visible"));
+  async function sheet(id, name) {
+    const r = await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}&_=${Date.now()}`);
+    if (!r.ok) throw new Error(r.status);
+    return table(parseCSV(await r.text()));
+  }
+  async function loadSheet() {
+    const m = String(CONFIG.tableau || "").match(/\/d\/([\w-]+)/);
+    if (!m) return;
+    const id = m[1];
+    try {
+      const styles = { ebooks: "c1", ebook: "c1", cours: "c2", sons: "c3", presets: "c3", prestations: "c4" };
+      const arts = (await sheet(id, "Articles")).filter(o => pick(o, "titre") && visible(o));
+      if (arts.length) {
+        PRODUITS.length = 0;
+        arts.forEach(o => {
+          const cat = pick(o, "categorie") || "Boutique";
+          PRODUITS.push({
+            categorie: cat, titre: pick(o, "titre"), texte: pick(o, "description", "texte"),
+            points: pick(o, "pointsforts", "points").split(/[;\n]/).map(x => x.trim()).filter(Boolean),
+            prix: pick(o, "prix") || "Sur devis", ancienPrix: pick(o, "ancienprix"),
+            lien: pick(o, "liendepaiement", "lien"), image: pick(o, "image", "photo"),
+            icone: pick(o, "icone") || "🎹", style: styles[norm(cat)] || "c1"
+          });
+        });
+        cats = ["Tout", ...new Set(PRODUITS.map(p => p.categorie))];
+        current = "Tout";
+        renderFilters(); renderGrid();
+      }
+    } catch (e) { console.warn("Articles", e); }
+    try {
+      ACTUS = (await sheet(id, "Actualités")).filter(visible).map(o => ({
+        date: pick(o, "date"), titre: pick(o, "titre"), texte: pick(o, "texte", "description"),
+        video: pick(o, "lienvideo", "video"), image: pick(o, "image", "photo"), lien: pick(o, "lien", "lienexterne")
+      }));
+      renderNews();
+    } catch (e) { console.warn("Actualités", e); }
+    try {
+      (await sheet(id, "Réglages")).forEach(o => {
+        const k = norm(pick(o, "reglage", "cle")), v = pick(o, "valeur");
+        const map = { whatsapp: "whatsapp", instagram: "instagram", facebook: "facebook", tiktok: "tiktok", youtube: "youtube", bandeaupromo: "bandeau", bandeau: "bandeau" };
+        if (map[k]) CONFIG[map[k]] = k === "whatsapp" ? v.replace(/[^0-9]/g, "") : v;
+      });
+      renderContact(); renderGrid();
+    } catch (e) { console.warn("Réglages", e); }
+  }
+
+  renderContact();
   renderFilters();
   renderGrid();
+  renderNews();
+  loadSheet();
 })();
 </script>
 </body>
