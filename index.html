@@ -209,7 +209,7 @@ const PRODUITS = [
     image: "img/yobou-highlife-keys.jpg",
     texte: "Mon instrument virtuel pour Mac et Windows (AU, VST3 et application) : les sons de claviers du Highlife prêts à jouer dans ton logiciel de musique.",
     points: ["Pianos Yamaha & Steinway enregistrés", "Cordes, pizzicato & cuivres", "Balafon, kalimba, mbira, marimba", "Rhodes, orgue, synthés & nappes", "Plus de 700 presets", "Réverbération de salle intégrée"],
-    prix: "Sur demande", lien: "" },
+    prix: "15 000 FCFA", prix2: "soit 25 € à l'international", lien: "" },
 
   { categorie: "Prestations", titre: "Concert, culte ou événement", icone: "🎤", style: "c4",
     texte: "Clavier pour mariages, cultes, concerts et événements.",
@@ -401,6 +401,7 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
           <p>${esc(p.texte)}</p>
           ${p.points ? `<ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
           <div class="price"><b>${esc(p.prix)}</b>${p.ancienPrix ? `<s>${esc(p.ancienPrix)}</s><span class="promo">Promo</span>` : ""}</div>
+          ${p.prix2 ? `<div style="color:var(--dim);font-size:13px;margin-top:-6px">${esc(p.prix2)}</div>` : ""}
           <div class="actions">
             ${devis
               ? (/devis/i.test(p.prix)
