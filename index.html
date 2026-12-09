@@ -7,7 +7,7 @@
 <meta name="description" content="Isaac Yobou, pianiste. Ebook « Highlife au piano », cours de piano, sons et prestations. Paiement par Mobile Money.">
 <meta property="og:title" content="Isaac Yobou · Pianiste Highlife">
 <meta property="og:description" content="Ebook Highlife au piano, cours de piano, sons et prestations. Paiement Wave, Orange Money, MTN, Moov.">
-<meta property="og:image" content="img/isaac.jpg">
+<meta property="og:image" content="https://isaacyobou48.github.io/img/ebook-highlife-au-piano.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,6 +62,15 @@
   .badge { position: absolute; left: 16px; bottom: 16px; z-index: 2; background: rgba(10,9,7,.8); border: 1px solid var(--gold-d); padding: 8px 14px; border-radius: 999px; font-size: 13px; color: var(--gold-l); }
   @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; padding: 36px 0 40px; } .photo { max-width: min(420px, 100%); } }
 
+  .hero-list { list-style: none; display: grid; gap: 6px; margin: 18px 0 0; font-size: 17px; font-weight: 600; color: var(--text); }
+  .hero-list li::before { content: "•"; color: var(--gold); margin-right: 10px; }
+  .hero-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-top: 18px; }
+  .hero-price b, .hero-price s { white-space: nowrap; }
+  @media (max-width: 860px) { .ebook-photo { order: -1; max-width: 100% !important; } }
+  .hero-price b { font-size: 30px; color: var(--gold-l); }
+  .hero-price s { color: #6c6352; font-size: 18px; }
+  .ebook-photo { aspect-ratio: 1 / 1; }
+  .ebook-photo::after { display: none; }
   .paylogos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .pay { font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px; letter-spacing: .3px; }
   .pay.wave { background: #1dc8ff; color: #002033; }
@@ -234,20 +243,27 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
 <section class="hero" style="padding:0">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Pianiste · Highlife · Gospel</div>
-      <h1>Joue le Highlife<br>comme un pro.</h1>
-      <p class="lead">Je suis Isaac Yobou, pianiste diplômé de l'INSAAC. Retrouve ici mon ebook « Highlife au piano », mes cours, mes sons et mes prestations.</p>
+      <div class="eyebrow">Nouvel ebook · Isaac Yobou</div>
+      <h1>Jouez le Highlife<br><em style="font-weight:600;color:var(--gold)">au piano</em></h1>
+      <p class="lead">Du débutant au professionnel : ma méthode complète en PDF.</p>
+      <ul class="hero-list">
+        <li>70 pages</li>
+        <li>32 fiches d'accords</li>
+        <li>12 progressions</li>
+        <li>Plus de 300 exercices</li>
+        <li>Plan en 8 semaines</li>
+      </ul>
+      <div class="hero-price"><b>10 000 FCFA</b><s>25 000 FCFA</s><span class="promo">Promo</span></div>
       <div class="ctas">
-        <a class="btn btn-gold" href="#boutique">Voir la boutique</a>
-        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+        <button class="btn btn-gold" id="buyEbook">Acheter l'ebook</button>
+        <a class="btn btn-ghost" href="#boutique">Voir la boutique</a>
       </div>
       <div class="paylogos" aria-label="Moyens de paiement acceptés">
         <span class="pay wave">Wave</span><span class="pay om">Orange Money</span><span class="pay mtn">MTN MoMo</span><span class="pay moov">Moov Money</span><span class="pay card">Carte bancaire</span>
       </div>
     </div>
-    <div class="photo">
-      <img src="img/isaac-portrait.jpg" alt="Isaac Yobou au clavier">
-      <span class="badge">🎹 Isaac Yobou</span>
+    <div class="photo ebook-photo">
+      <img src="img/ebook-highlife-au-piano.jpg" alt="Ebook Highlife au piano, par Isaac Yobou">
     </div>
   </div>
 </section>
@@ -505,6 +521,10 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
     } catch (e) { console.warn("Réglages", e); }
   }
 
+  $("#buyEbook").onclick = () => {
+    const p = PRODUITS.find(x => /ebook/i.test(x.categorie)) || PRODUITS[0];
+    buy(p);
+  };
   renderContact();
   renderFilters();
   renderGrid();
