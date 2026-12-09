@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isaac Yobou · Pianiste Highlife</title>
-<meta name="description" content="Isaac Yobou, pianiste. Méthode « Le Piano Highlife », cours de piano, sons et prestations. Paiement par Mobile Money.">
+<meta name="description" content="Isaac Yobou, pianiste. Ebook « Highlife au piano », cours de piano, sons et prestations. Paiement par Mobile Money.">
 <meta property="og:title" content="Isaac Yobou · Pianiste Highlife">
-<meta property="og:description" content="Ebook Le Piano Highlife, cours de piano, sons et prestations. Paiement Wave, Orange Money, MTN, Moov.">
+<meta property="og:description" content="Ebook Highlife au piano, cours de piano, sons et prestations. Paiement Wave, Orange Money, MTN, Moov.">
 <meta property="og:image" content="img/isaac.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -133,6 +133,7 @@
   .promo-bar { display: none; background: linear-gradient(90deg, #6b1d10, #8a2a12); color: #ffe7d6; text-align: center; font-size: 14px; font-weight: 600; padding: 9px 14px; }
   .promo-bar.on { display: block; }
   .cover img.cimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover.has-img { aspect-ratio: 1 / 1; }
   .cover.has-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); }
   /* actualités */
   .news { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
@@ -179,9 +180,10 @@ const CONFIG = {
 };
 
 const PRODUITS = [
-  { categorie: "Ebooks", titre: "Le Piano Highlife — la méthode complète", icone: "📘", style: "c1",
-    texte: "Du débutant au professionnel : jouer le Highlife au piano avec des accords, des progressions et des exercices concrets.",
-    points: ["20 fiches d'accords", "7 progressions Highlife", "5 niveaux + plan de 8 semaines", "PDF téléchargeable immédiatement"],
+  { categorie: "Ebooks", titre: "Highlife au piano — du débutant au professionnel", icone: "📘", style: "c1",
+    image: "img/ebook-highlife-au-piano.jpg",
+    texte: "Ma méthode complète pour jouer le Highlife au piano : accords illustrés, progressions, exercices pratiques et le rôle de la septième diminuée dans le Highlife.",
+    points: ["70 pages", "32 fiches d'accords illustrées", "12 progressions", "Plus de 300 exercices", "5 niveaux + plan en 8 semaines", "PDF téléchargeable"],
     prix: "10 000 FCFA", ancienPrix: "25 000 FCFA", lien: "" },
 
   { categorie: "Cours", titre: "Cours de piano en ligne — séance individuelle", icone: "🎹", style: "c2",
@@ -234,7 +236,7 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
     <div>
       <div class="eyebrow">Pianiste · Highlife · Gospel</div>
       <h1>Joue le Highlife<br>comme un pro.</h1>
-      <p class="lead">Je suis Isaac Yobou, pianiste diplômé de l'INSAAC. Retrouve ici ma méthode « Le Piano Highlife », mes cours, mes sons et mes prestations.</p>
+      <p class="lead">Je suis Isaac Yobou, pianiste diplômé de l'INSAAC. Retrouve ici mon ebook « Highlife au piano », mes cours, mes sons et mes prestations.</p>
       <div class="ctas">
         <a class="btn btn-gold" href="#boutique">Voir la boutique</a>
         <a class="btn btn-ghost" href="#contact">Me contacter</a>
@@ -293,11 +295,11 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
       <div class="eyebrow">À propos</div>
       <h2>Isaac Yobou</h2>
       <p>Pianiste diplômé de l'INSAAC (Institut National Supérieur des Arts et de l'Action Culturelle), École de Musique et de Danse, je partage ma passion du Highlife et du gospel au clavier.</p>
-      <p>Ma méthode « Le Piano Highlife » rassemble ce que j'enseigne : les accords, les progressions et les réflexes qui font sonner le Highlife, du premier accord jusqu'au niveau professionnel.</p>
+      <p>Mon ebook « Highlife au piano » rassemble ce que j'enseigne : les accords, les progressions et les réflexes qui font sonner le Highlife, du premier accord jusqu'au niveau professionnel.</p>
       <div class="facts">
-        <div><b>20</b><span>fiches d'accords</span></div>
-        <div><b>7</b><span>progressions Highlife</span></div>
-        <div><b>5</b><span>niveaux</span></div>
+        <div><b>32</b><span>fiches d'accords</span></div>
+        <div><b>12</b><span>progressions Highlife</span></div>
+        <div><b>300+</b><span>exercices</span></div>
       </div>
     </div>
   </div>
