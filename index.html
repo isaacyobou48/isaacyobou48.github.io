@@ -184,7 +184,7 @@ const CONFIG = {
   // Quand il est rempli, le site lit les articles, les actualités et les réglages dans ce tableau.
   tableau: "",
   whatsapp: "2250757423644",
-  boutique: "",          // lien de ta boutique Chariow complète (facultatif)
+  boutique: "https://ibbbjoel.mychariow.co/",   // lien de ta boutique Chariow complète
   instagram: "", facebook: "", tiktok: "", youtube: ""
 };
 
@@ -193,7 +193,7 @@ const PRODUITS = [
     image: "img/ebook-highlife-au-piano.jpg",
     texte: "Ma méthode complète pour jouer le Highlife au piano : accords illustrés, progressions, exercices pratiques et le rôle de la septième diminuée dans le Highlife.",
     points: ["70 pages", "32 fiches d'accords illustrées", "12 progressions", "Plus de 300 exercices", "5 niveaux + plan en 8 semaines", "PDF téléchargeable"],
-    prix: "10 000 FCFA", ancienPrix: "25 000 FCFA", lien: "" },
+    prix: "10 000 FCFA", ancienPrix: "25 000 FCFA", lien: "https://ibbbjoel.mychariow.co/prd_kqwob9v3" },
 
   { categorie: "Cours", titre: "Cours de piano en ligne — séance individuelle", icone: "🎹", style: "c2",
     texte: "Un cours d'une heure en visio, adapté à ton niveau : accords, Highlife, gospel, accompagnement.",
@@ -209,7 +209,17 @@ const PRODUITS = [
     image: "img/yobou-highlife-keys.jpg",
     texte: "Mon instrument virtuel pour Mac et Windows (AU, VST3 et application) : les sons de claviers du Highlife prêts à jouer dans ton logiciel de musique.",
     points: ["Pianos Yamaha & Steinway enregistrés", "Cordes, pizzicato & cuivres", "Balafon, kalimba, mbira, marimba", "Rhodes, orgue, synthés & nappes", "Plus de 700 presets", "Réverbération de salle intégrée"],
-    prix: "15 000 FCFA", prix2: "soit 25 € à l'international", lien: "" },
+    prix: "15 000 FCFA", ancienPrix: "35 000 FCFA", prix2: "soit 25 € à l'international", lien: "https://ibbbjoel.mychariow.co/prd_1d2suyeu" },
+
+  { categorie: "Sons", titre: "Pack Premium +200 Loops & Click Tracks", icone: "🥁", style: "c3",
+    texte: "Plus de 200 loops et click tracks prêts à utiliser pour tes répétitions, tes cultes et tes productions.",
+    points: ["+200 loops & click tracks", "Téléchargement immédiat après paiement"],
+    prix: "2 500 FCFA", ancienPrix: "10 000 FCFA", lien: "https://ibbbjoel.mychariow.co/prd_18n988sv" },
+
+  { categorie: "Sons", titre: "Beat piano", icone: "🎹", style: "c3",
+    texte: "Des beats de piano prêts à utiliser dans tes morceaux.",
+    points: ["Téléchargement immédiat après paiement"],
+    prix: "2 500 FCFA", ancienPrix: "10 000 FCFA", lien: "https://ibbbjoel.mychariow.co/prd_0nfjmgto" },
 
   { categorie: "Prestations", titre: "Concert, culte ou événement", icone: "🎤", style: "c4",
     texte: "Clavier pour mariages, cultes, concerts et événements.",
@@ -274,10 +284,11 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
   <div class="wrap">
     <div class="sec-title">
       <h2>La boutique</h2>
-      <p>Paiement sécurisé par Mobile Money. Les ebooks et les sons sont envoyés automatiquement après le paiement.</p>
+      <p>Paiement sécurisé sur Chariow (Mobile Money, carte…). Les ebooks et les sons sont envoyés automatiquement après le paiement.</p>
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
+    <div style="text-align:center;margin-top:28px"><a class="btn btn-ghost" id="shopAll" href="https://ibbbjoel.mychariow.co/" target="_blank" rel="noopener">Voir toute ma boutique Chariow</a></div>
   </div>
 </section>
 
@@ -372,6 +383,7 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
     const soc = [["instagram", "Instagram"], ["facebook", "Facebook"], ["tiktok", "TikTok"], ["youtube", "YouTube"]];
     $("#socials").innerHTML = soc.filter(([k]) => CONFIG[k])
       .map(([k, n]) => `<a class="btn btn-ghost" style="padding:8px 16px;font-size:13px" href="${esc(CONFIG[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
+    if (CONFIG.boutique) $("#shopAll").href = CONFIG.boutique;
     if (CONFIG.bandeau) { $("#promoBar").textContent = CONFIG.bandeau; $("#promoBar").classList.add("on"); }
   }
 
@@ -407,7 +419,7 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
               ? (/devis/i.test(p.prix)
                   ? `<a class="btn btn-gold" href="${wa("Bonjour Isaac, je voudrais un devis pour : " + p.titre)}">Demander un devis</a>`
                   : `<a class="btn btn-gold" href="${wa("Bonjour Isaac, je suis intéressé(e) par : " + p.titre)}">Commander sur WhatsApp</a>`)
-              : `<button class="btn btn-gold" data-buy="${i}">Payer par Mobile Money</button>`}
+              : `<button class="btn btn-gold" data-buy="${i}">${p.lien ? "Acheter" : "Payer par Mobile Money"}</button>`}
           </div>
         </div>
       </article>`;
@@ -416,7 +428,7 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
   }
 
   function buy(p) {
-    if (p.lien) { window.location.href = p.lien; return; }
+    if (p.lien) { window.open(p.lien, "_blank", "noopener"); return; }
     // Pas encore de lien de paiement : commande par WhatsApp
     $("#mTitle").textContent = p.titre;
     $("#mText").textContent = "Le paiement en ligne de cet article arrive bientôt. En attendant, commande-le sur WhatsApp : je t'indique comment payer par Mobile Money (" + p.prix + ").";
