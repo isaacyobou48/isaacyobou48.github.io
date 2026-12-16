@@ -211,6 +211,13 @@ const PRODUITS = [
     points: ["Pianos Yamaha & Steinway enregistrés", "Cordes, pizzicato & cuivres", "Balafon, kalimba, mbira, marimba", "Rhodes, orgue, synthés & nappes", "Plus de 700 presets", "Réverbération de salle intégrée"],
     prix: "15 000 FCFA", ancienPrix: "35 000 FCFA", prix2: "soit 25 € à l'international", lien: "https://ibbbjoel.mychariow.co/prd_1d2suyeu" },
 
+  { categorie: "Sons", titre: "Yobou Guide Track — la piste guide", icone: "🎙️", style: "c3",
+    image: "img/yobou-guide-track.jpg",
+    texte: "Mon plugin de piste guide pour Mac (AU, VST3 et application) : une voix annonce chaque partie du morceau une mesure avant, avec click et décompte. Idéal pour les cultes, les concerts et les répétitions.",
+    points: ["Annonces vocales FR, EN ou bilingues", "Voix homme ou femme", "Click bois, clic ou cloche + décompte", "Modes Clavier, Structure et Live", "Suit le tempo de Logic et de ton DAW", "Licence personnelle à vie", "Essai gratuit de 7 jours"],
+    prix: "10 000 FCFA", ancienPrix: "25 000 FCFA", lien: "",
+    essai: "telechargements/Yobou-Guide-Track-Mac-essai.zip" },
+
   { categorie: "Sons", titre: "Pack Premium +200 Loops & Click Tracks", icone: "🥁", style: "c3",
     texte: "Plus de 200 loops et click tracks prêts à utiliser pour tes répétitions, tes cultes et tes productions.",
     points: ["+200 loops & click tracks", "Téléchargement immédiat après paiement"],
@@ -420,6 +427,7 @@ let ACTUS = [];   // actualités / vidéos (remplies par le tableau)
                   ? `<a class="btn btn-gold" href="${wa("Bonjour Isaac, je voudrais un devis pour : " + p.titre)}">Demander un devis</a>`
                   : `<a class="btn btn-gold" href="${wa("Bonjour Isaac, je suis intéressé(e) par : " + p.titre)}">Commander sur WhatsApp</a>`)
               : `<button class="btn btn-gold" data-buy="${i}">${p.lien ? "Acheter" : "Payer par Mobile Money"}</button>`}
+            ${p.essai ? `<a class="btn btn-ghost" href="${esc(p.essai)}" download>Essai gratuit 7 jours</a>` : ""}
           </div>
         </div>
       </article>`;
