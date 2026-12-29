@@ -1,0 +1,46 @@
+AUTRES ÉLÉMENTS UTILISÉS PAR YOBOU TOONS
+========================================
+Moteur 3D, dessin, coiffures, accessoires, décors, animations, musiques et lecteur de voix : créés pour cette application.
+
+Corps, visages, peaux et vêtements des personnages : modelés et repeints à partir des données MakeHuman,
+placées dans le domaine public (CC0 1.0 : https://creativecommons.org/publicdomain/zero/1.0/) par Data Collection AB,
+Joel Palmius et Jonas Hauquier, avec des vêtements de la communauté MakeHuman, CC0 eux aussi (Margaret Toigo et autres).
+http://www.makehumancommunity.org
+
+Reconnaissance du visage sur les photos : MediaPipe Face Landmarker, © The MediaPipe Authors (Google),
+licence Apache 2.0, texte complet dans licences/mediapipe-Apache-2.0.txt
+
+Mediabunny et @mediabunny/aac-encoder (écriture du fichier MP4), © 2026 Vanilagy et contributeurs,
+licence MPL 2.0 : https://mozilla.org/MPL/2.0/ - code source : https://github.com/Vanilagy/mediabunny
+L'encodeur AAC contient une compilation de FFmpeg, licence LGPL 2.1 ou ultérieure : https://ffmpeg.org/legal.html
+
+Sons d'instruments des musiques et de plusieurs bruitages : FluidR3 GM, © 2000-2002, 2008 Frank Wen, licence MIT.
+
+Polices sous licence SIL Open Font License 1.1 (https://openfontlicense.org) :
+Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), texte dans licences/barlow-OFL.txt
+Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat), texte dans licences/montserrat-OFL.txt
+
+Licence MIT (FluidR3 GM)
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ANIMAUX À QUATRE PATTES
+Chien, chat, chèvre, mouton, bœuf et âne partent des modèles « Ultimate Animated Animals » de Quaternius (https://quaternius.com), donnés au domaine public : licence CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+Le lissage, le pelage, les yeux, les bouches, les cornes et les gestes ont été refaits pour Yobou Toons. Le coq et la poule ont été créés pour l'application.

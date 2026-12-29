@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Yobou Toons</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="yobou" content="autonome">
+<meta name="description" content="Yobou Toons : raconte une idée, et des personnages africains en 3D la jouent en dessin animé, avec leurs voix. Vidéo MP4 prête pour TikTok.">
+<meta name="theme-color" content="#26132c">
+<link rel="manifest" href="manifeste.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yobou Toons">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yobou Toons">
+<meta property="og:title" content="Yobou Toons">
+<meta property="og:description" content="Raconte une idée : des personnages en 3D la jouent en dessin animé, avec leurs voix.">
+<meta property="og:url" content="https://isaacyobou48.github.io/yobou-toons/">
+<meta property="og:image" content="https://isaacyobou48.github.io/yobou-toons/icones/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/iphone.css">
+</head>
+<body>
+
+<section id="accueil">
+  <div class="scene-vive">
+    <video id="vive" src="accueil/accueil.mp4" poster="accueil/accueil.jpg" muted loop playsinline preload="metadata" aria-label="Des personnages d’un épisode, dans un maquis au coucher du soleil"></video>
+    <h1 class="logo"><span>Yobou</span><span>Toons</span></h1>
+    <button type="button" class="rond" id="b-credits" aria-label="À propos et crédits"></button>
+  </div>
+  <div class="corps">
+    <form id="f-idee">
+      <h2><label for="idee">Raconte l’histoire</label></h2>
+      <div class="champ">
+        <textarea id="idee" rows="3" maxlength="2500" placeholder="Kader a perdu l’argent de son patron au jeu. Il a deux jours pour le rendre."></textarea>
+        <button type="button" class="rond" id="b-de" aria-label="Une idée au hasard"></button>
+      </div>
+      <h2 id="t-acteurs">Qui joue ?</h2>
+      <div class="familles" id="familles" role="group" aria-label="Familles de personnages"></div>
+      <div class="defile" id="acteurs" role="group" aria-labelledby="t-acteurs"></div>
+      <div class="reglages">
+        <h3 id="t-genre">Genre</h3><div class="segment" id="genre" role="radiogroup" aria-labelledby="t-genre"></div>
+        <h3 id="t-duree">Durée</h3><div class="segment" id="duree" role="radiogroup" aria-labelledby="t-duree"></div>
+        <h3 id="t-format">Image</h3><div class="segment" id="format" role="radiogroup" aria-labelledby="t-format"></div>
+      </div>
+      <button type="submit" class="gros" id="b-creer">Créer l’épisode</button>
+    </form>
+    <section id="z-miens" hidden><h2>Mes épisodes</h2><div class="affiches" id="miens"></div></section>
+    <section><h2>Épisodes à regarder</h2><div class="affiches" id="exemples"></div></section>
+  </div>
+</section>
+
+<section id="studio" hidden>
+  <header class="barre">
+    <button type="button" class="nu" id="s-retour" aria-label="Retour à l’accueil"></button>
+    <button type="button" class="titre-ep" id="s-titre"></button>
+    <button type="button" class="nu" id="s-annuler" aria-label="Annuler la dernière modification"></button>
+    <button type="button" class="nu" id="s-refaire" aria-label="Rétablir"></button>
+    <button type="button" class="nu" id="s-menu" aria-label="Plus d’options"></button>
+  </header>
+  <div class="plateau" id="plateau">
+    <div class="cadre" id="cadre"><canvas id="ecran" role="img" aria-label="Aperçu de l’épisode"></canvas>
+      <button type="button" id="s-gros" aria-label="Lire l’épisode"></button></div>
+    <div id="s-etat" role="status"></div>
+  </div>
+  <div class="temps"><button type="button" class="nu" id="s-jouer" aria-label="Lire"></button><input type="range" id="s-temps" min="0" max="1000" value="0" aria-label="Position dans l’épisode"><output id="s-duree">0:00</output></div>
+  <div class="pellicule" id="pellicule" role="group" aria-label="Scènes"></div>
+  <nav class="actions" id="actions" aria-label="Outils"></nav>
+  <aside id="panneau" aria-label="Modifier la scène" hidden></aside>
+</section>
+
+<section id="fabrique" hidden aria-live="polite"></section>
+<div id="annonces" role="status"></div>
+
+<script>if(!window.WebGL2RenderingContext||!window.structuredClone||!Array.prototype.at){document.body.innerHTML='<p style="margin:0;padding:32px 24px;font:600 19px/1.5 sans-serif;color:#fff3e7">Yobou Toons a besoin d’un appareil à jour. Sur Android : ouvre le Play Store, cherche « Android System WebView », puis « Chrome », et touche Mettre à jour. Sur iPhone : Réglages, Général, Mise à jour logicielle.</p>'}</script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/installer.js"></script>
+</body>
+</html>
